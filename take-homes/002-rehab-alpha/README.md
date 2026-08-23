@@ -89,6 +89,8 @@ rehabalpha-pcc-integration/
 
 ### Diagram
 
+<img width="100%" height="auto" alt="Visual Diagram" src="https://github.com/user-attachments/assets/35a1ec5c-9c17-4d60-baf7-0dd89ff74c1f" />
+
 ### Breakdown
 
 1. **Webhook Reception:** PCC fires HTTP POST webhooks (e.g., `patient.created`, `admission.updated`, `coverage.changed`) to the public endpoint exposed by Amazon API Gateway.
