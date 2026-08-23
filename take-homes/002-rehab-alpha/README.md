@@ -119,4 +119,7 @@ rehabalpha-pcc-integration/
 
 ## Author
 
-Created by **Simón Villafañe** [simonvillafanee3@gmail.com](https://www.google.com/search?q=mailto%3Asimonvillafanee3%40gmail.com)
+This repository is the property of @itssimmons and is intended to showcase the approach I took to this take-home challenge.
+
+<sup><em>last update: Sunday 23, August 2026 16:38 -0300</em><sup>
+
