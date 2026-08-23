@@ -102,14 +102,14 @@ rehabalpha-pcc-integration/
 
 - **Domain Normalizers** transform vendor-specific DTOs into RehabAlpha's canonical format.
 - **Patient Matching Service** resolves external IDs (`pcc_patient_id` + `facility_id`) against RehabAlpha internal records or performs demographic matching (SSN + DOB + Name).
-- **Data is persisted into Amazon Aurora PostgreSQL** with full provenance tracking.
+- **Data is persisted in Amazon Aurora PostgreSQL** with full provenance tracking.
 
-6. **Error Handling & Dead Letter Queue (DLQ):** Messages that fail processing after 3 retry attempts are automatically moved to an SQS Dead Letter Queue (DLQ) for inspection and manual re-processing.
+6. **Error Handling & Dead Letter Queue (DLQ):** Messages that fail processing after 3 retry attempts are automatically moved to an SQS Dead Letter Queue (DLQ) for inspection and manual reprocessing.
 
 ## Assumptions & Design Decisions
 
 1. **Frontend Real-Time Push Strategy:** For live UI updates in RehabAlpha, real-time mechanisms like WebSockets, Server-Sent Events (SSE), or HTTP short-polling will be used downstream to stream state changes directly to active therapist sessions.
-2. **Cloud & High-Throughput Ingestion:** AWS is assumed as the primary cloud provider, with API Gateway and SQS configured to ingest and buffer thousands of concurrent webhook events from PointClickCare (PCC) without dropping payloads or exceeding rate limits.
+2. **Cloud & High-Throughput Ingestion:** AWS is assumed to be the primary cloud provider, with API Gateway and SQS configured to ingest and buffer thousands of concurrent webhook events from PointClickCare (PCC) without dropping payloads or exceeding rate limits.
 3. **Batch Processing & Concurrency Control:** Messages from SQS are consumed and processed in batches by the event processor Lambda to write updates in chunks rather than row-by-row, minimizing database connection overhead and avoiding row-level deadlocks in Amazon Aurora.
 4. **Stateless Transformation Layer:** Normalizers and Adapters are designed as pure, stateless TypeScript modules executing inside serverless compute (AWS Lambda), requiring no dedicated Virtual Machines (VMs) or persistent local state.
 5. **Deterministic + Probabilistic Identity Matching:** Patients are matched primarily via cross-referenced external IDs (`pcc_patient_id` + `facility_id`). For initial onboarding or unlinked records, a deterministic fallback using Social Security Number (SSN), Date of Birth (DOB), and Full Name is used to prevent duplicate or orphaned records.
@@ -119,4 +119,4 @@ rehabalpha-pcc-integration/
 
 ## Author
 
-Created by **Simon Villafane** [simonvillafanee3@gmail.com](https://www.google.com/search?q=mailto%3Asimonvillafanee3%40gmail.com)
+Created by **Simón Villafañe** [simonvillafanee3@gmail.com](https://www.google.com/search?q=mailto%3Asimonvillafanee3%40gmail.com)
