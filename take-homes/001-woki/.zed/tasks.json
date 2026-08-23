@@ -1,0 +1,7 @@
+[
+	{
+		"label": "tsc: debug build",
+		"command": "npx tspc -p ./tsconfig.debug.json",
+		"shell": "system"
+	}
+]

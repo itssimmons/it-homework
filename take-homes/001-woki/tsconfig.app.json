@@ -1,0 +1,30 @@
+{
+	"$schema": "https://json.schemastore.org/tsconfig",
+	"compilerOptions": {
+		"module": "ES2022",
+		"lib": ["ES2022"],
+		"esModuleInterop": true,
+		"moduleResolution": "node",
+		"resolveJsonModule": true,
+		"strict": true,
+		"skipLibCheck": true,
+		"allowSyntheticDefaultImports": true,
+		"forceConsistentCasingInFileNames": true,
+
+		"plugins": [{ "transform": "typescript-transform-paths" }],
+		"rootDir": ".",
+		"paths": {
+			"@bootstrap/*": ["./app/bootstrap/*"],
+			"@config/*": ["./app/config/*"],
+			"@controllers/*": ["./app/controllers/*"],
+			"@database/*": ["./app/database/*"],
+			"@core/*": ["./app/core/*"],
+			"@exceptions/*": ["./app/exceptions/*"],
+			"@lib/*": ["./app/lib/*"],
+			"@routes/*": ["./app/routes/*"],
+			"@validations/*": ["./app/validations/*"]
+		}
+	},
+	"include": ["**/*.ts", "**/*.d.ts", "benchmark.js", "benchmarks/health.bench.js"],
+	"exclude": ["node_modules"]
+}

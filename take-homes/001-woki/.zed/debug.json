@@ -1,0 +1,15 @@
+[
+	{
+		"label": "TypeScript Debugging",
+		"adapter": "JavaScript",
+		"type": "node-terminal",
+		"request": "launch",
+		"program": "${ZED_WORKTREE_ROOT}/debug/${ZED_RELATIVE_DIR}/${ZED_STEM}.js",
+		"runtimeArgs": [
+			"--inspect-brk"
+		],
+		"console": "integratedTerminal",
+		"cwd": "$ZED_WORKTREE_ROOT",
+		"build": "tsc: debug build"
+	}
+]

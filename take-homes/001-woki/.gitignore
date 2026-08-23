@@ -1,0 +1,25 @@
+# Node.js
+node_modules/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Database
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Misc
+.DS_Store
+
+# Testing
+coverage/
+
+# Debugging
+debug/
+
+# Distribution
+dist/

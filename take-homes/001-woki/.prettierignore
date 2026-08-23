@@ -1,0 +1,6 @@
+node_modules/
+.zed/
+.github/
+debug/
+coverage/
+dist/
